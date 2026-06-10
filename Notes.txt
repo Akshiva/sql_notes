@@ -1,0 +1,328 @@
+Database 
+----------
+It is an organized collection of data. can be easily accessed, modified.
+
+RDBMS --> Relational Database Management System 
+------------------------------------------------
+>> Data is stored in form of Tables(Rows and Cols)
+>> SQL is needed.
+>> Ex: PostgreSQL, MySQL, Oracle..
+
+DBMS --> NoSQL 
+----------------
+>> Data is stored in form of Documents(BSON  -> binary JSON)
+>> SQL not needed.
+>> Ex: MongoDB, MariaDB....
+
+MySQL
+------
+>> Open source database software.
+>> very popular in WebDev.
+
+SQL ---> Structured Query Language.
+-------------------------------------
+Syntax:
+---------
+>> It is Case-insensitive. (a=A).
+SELECT * FROM tbname;
+select * from tbname;
+>> Delimiter is must (query breaker) (;)
+
+
+Database ---> Table --> data
+(Schema)
+
+Cat --> Entity
+Attributes ---> Height, name, Weight, color
+Cat(table name) --> 4 coloumn
+
+SQL Sheet extension ---> .sql 
+
+Datatypes 
+-----------
+Numeric 
+---------
+INT ---> Whole numbers 
+FLOAT ---> Decimals
+BIGINT ---> Large Whole Numbers 
+DOUBLE ---> Large Decimals
+
+String 
+-------
+CHAR(n) --> Fixed Length Char Str. Ex: CHAR(5) --> "hello", "hi hi", "priyanka", "leo"
+VARCHAR(n) --> Variable length Char Str. Ex: VARCHAR(5) --> "leo", "Livi", "Livin", "Vikram"
+TEXT --> paragraph
+
+BOOLEAN 
+--------
+BOOLEAN --> 1,0
+
+DATE and TIME 
+--------------
+DATE ---> "yyyy-mm-dd". Ex: "2026-05-28"
+TIME ---> "HH:MM:SS". Ex: "07:30:00"
+DATETIME ---> Both
+
+Keys and Constraints 
+--------------------
+Constraints are rules applied to a col to control the type of data that can be stored.
+
+Primary key --> It ensures no duplicates are stored in a col and no nulls are stored. It identifies each records uniquely.
+
+Foreign Key --> creates relationship between two tables
+
+
+AUTO_INCREMENT --> it icreases numeric value automatically row by row.
+UNIQUE --> ensures no duplicates 
+NOT NULL --> ensures no nulls in a col
+DEFAULT --> assigns default value to a col.
+CHECK (cond)
+
+Operators 
+--------------
+= 
+!= <>
+>
+<
+>=
+<=
+
+Between Operator 
+-----------------
+Used to filter values within a range.(Inclusive range)
+.... WHERE columnName BETWEEN val1 AND val2; 
+
+IN and NOT IN operator 
+---------------------------
+Used when checking multiple values.
+.... WHERE columnName NOT IN (val1,val2....);
+
+Logical Operators 
+-------------------
+AND 
+OR 
+NOT
+
+LIKE Operator 
+--------------
+Pattern Matching 
+... WHERE colName LIKE pattern;
+
+Limiting / OFFSET 
+----------
+>> Used to limit the records.
+... LIMIT num 
+>> Used to skip record.
+... LIMIT num OFFSET num;
+
+ORDER 
+----
+>> sorting records.
+... ORDER BY colName asc/desc;
+
+
+wildcards 
+------------
+% --> can match 0 to infinite number of characters.
+_ --> can match one character.
+
+starts with a --> "a%" --> "anshiya", "anu", "a".
+ends with a --> "%a" --> "anshiya", "livin"
+exactly 3 char, 3rd is n --> "__n"
+
+
+DDL --> Data Definition Language(CREATE, ALTER, DROP, TRUNCATE...)(auto commit)
+DML --> DATA Manipulation Language  (INSERT, UpdatE, DELETE)
+DQL --> DATA Query Language (SELECT...)
+TCL --> (Transaction Control Language)
+DCL --> (Data Control Language)
+
+QUERIES
+=========
+To create a Database ---> CREATE DATABASE dbname;
+To Select a Database ---> USE dbName;
+To Create Table ---> CREATE TABLE tbname (
+    col datatype constraints,
+    col datatype constraints,
+    col datatype constraints,
+    col datatype constraints
+);
+To create record in a table --> INSERT INTO tbname (col detail) VALUES (),()...
+To retrive data from a table --> SELECT col details(*) FROM tbname;
+To Update a data --> UPDATE tbname SET col=val;
+To Delete a record --> DELETE FROM tbname; (Recoverable)
+To delete all records --> TRUNCATE TABLE tbname; (Not Recoverable)
+
+SQL_SAFE_UPDATES --> you cannot update or delete more than 1 record. where clause is must. condition on PK col.
+
+CRUD 
+-------
+CREATE --> insert
+READ --> select
+UPDATE --> update
+DELETE --> DELETE
+
+ALTER 
+----------
+>> To modify the structure of a table.
+
+ALTER TABLE tbname (alteration)...;
+
+To add new Column --> ALTER TABLE tbName ADD col dt const, ADD col dt cons.....;
+To add new Col at specific Position -->   .....AFTER col;
+Tp Modify the col's datatype -->  .....MODIFY col dt;
+To rename a column ---> ... RENAME COLUMN oldName TO newName;(above 8+)
+To Rename and change dt --> ... CHANGE colName newName dt....;  
+
+To DROP a Column --> ... DROP COLUMN colName;
+To DROP a table --> DROP TABLE tbName;
+To DROP DB --> DROP DATABASE dbName;
+
+
+
+WHERE 
+-----
+>> Filtering rows.
+SELECT, UPDATE, DELETE ... WHERE cond;
+
+ALTER  
+----------
+
+
+Functions in MySQL 
+--------------------
+>> It is a predefined built-in operations used to perform calculations.
+
+Numeric
+--------
+ROUND(dec,dig) --> rounding off a Dec number to nearest int. ROUND(2.926564754,3) -->2.927
+FLOOR(dec) --> floor value
+CEIL(dec) --> CEIL the dec number
+ABS(num)
+MOD(num1,num2)
+SQRT(num)
+POWER(3,3)
+
+String 
+-------
+CONCAT(str1, str2...) --> concatination
+UPPER()
+LOWER()
+LENGTH()
+TRIM(str)
+LTRIM()
+RTRIM()
+SUBSTRING(str,start,length)
+REPLACE(str, old, new)
+REVERSE(str)
+
+DATE and TIME 
+-----------------
+CURDATE()
+CURTIME()
+NOW()
+DATEDIFF(d1,d2)
+
+Joins
+------
+Combining rows from 2 or more tables.
+
+INNER JOIN 
+-----------
+>> returns only matching records.
+Ex: SELECT colDetails FROM Tb1 INNER JOIN Tb2 ON relatedcolumns;
+
+LEFT OUTER JOIN 
+-----------------
+>> returns all records from left table.
+>> only matching records from right table.
+Ex: SELECT colDetails FROM Tb1 LEFT JOIN Tb2 ON relatedcolumns;
+
+RIGHT OUTER JOIN 
+-----------------
+>> returns all records from right table.
+>> only matching records from left table.
+Ex: SELECT colDetails FROM Tb1 RIGHT JOIN Tb2 ON relatedcolumns;
+
+FULL OUTER JOIN 
+----------------
+>> returns all records from both table.
+>> left join union right join.
+
+CROSS JOIN 
+---------------
+>> It joins all records from left table to all from right table.
+Ex: SELECT colDetails FROM Tb1 CROSS JOIN Tb2;
+
+rows in output = rows from left table * row from right table
+
+size --> m,l,xl,xxl.
+color --> blue, red.
+
+
+roles 
+---------
+id      roleName     playerId 
+--------------------------------
+1	All rounder	        1
+2	Batsman	            2
+3	Batsman	            6
+4	Batsman	            8
+5	Bowler	            7
+6	All rounder	        20(invalid)
+
+cricketer 
+-----------
+id  name                email               phone      cent isActive
+-----------------------------------------------------------------
+1	Sachin Tendulkar	sachin@example.com	9876543210	100	0
+2	Virat Kohli	        virat@example.com	9876543211	86	1
+3	Rahul Dravid	    rahul@example.com	9876543212	50	0
+4	Sourav Ganguly	    sourav@example.com	9876543213	30	0
+5	MS Dhoni	        ms@example.com	    9876543215	30	1
+6	Rohit Sharma	    rohit@example.com	9876543216	25	1
+7	Anil Kumble	        anil@example.com	9876543217	20	0
+8	Steve smith	        steve@example.com	9876543218	25	1
+9	Kane Williamson	    kane@example.com	9876543219	70	1
+
+select mod(cent,2)
+
+Aggregation
+--------------
+>> Combines multiple rows into a single result.
+
+COUNT --> counts the rows 
+MAX --> largest
+MIN --> smallest
+SUM --> sum of numeric col.
+AVG --> average
+
+GROUP BY 
+--------
+To group the rows that have same value under a column.
+..... GROPU BY colName;
+
+HAVING --> filteration with GROUP
+WHERE --> filteration with record
+
+Sub queries 
+---------------
+>> Query inside another query.
+>> Sub query runs first.
+>> Outer runs then.
+
+Outer Query...(Sub query)
+
+Single Row Sub query 
+----------------------
+>> Returns a single row 
+
+Multi row subquery 
+-------------------
+>> Returns multiple rows.
+in, not in, any, all 
+
+Correlated Subquery 
+--------------------
+>> inner query depends on value from outer.
+
